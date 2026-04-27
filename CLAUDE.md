@@ -85,8 +85,10 @@ Formats are classified into `CONTAINER_LEVEL_ELEMENT`, `BLOCK_LEVEL_ELEMENT`, `I
 
 ## Editor API
 
+Constructor signature: `new Yazman(target, config = {})`. `target` is a CSS selector string or `HTMLElement`. Aligned with Kaysa/Minyatur/Tepsi/Swiper/Splide industry pattern (positional `(target, options)`).
+
 ```javascript
-const editor = new Yazman(containerElement, {
+const editor = new Yazman('#editor', {
   placeholder: 'Type here...',
   toolbar: { /* button config */ },
   history: { counterTiming: 2000, saveCoefficient: 6 },
@@ -118,6 +120,12 @@ editor.focus();                        // Focus the editor
 - `editor.on(event, handler)` / `editor.off(event, handler)` / `editor.emit(event, ...args)`
 - Built-in events: `text-change`, `selection-change` (`{ start, end }`), `focus`, `blur`
 - Handler errors caught by `handleError` — buggy handlers don't crash the editor
+
+## Static API
+
+- `Yazman.autoInit(selector?)` — Queries `[data-yazman]` (or custom selector) and instantiates `new Editor(el)` for each. Returns the array of Editor instances. **NOTE:** unlike Tepsi/Kaysa/Minyatur, Yazman has no `data-yazman-*` config attribute mechanism. autoInit creates instances with default config only — per-element config requires the JS form `new Yazman(el, { ... })`.
+- `Yazman.register(key, Class)` — Plugin/format registration into the singleton `Registry` Map. Keys follow `format/name` or `module/name` convention.
+- `Yazman.plugin(name, fn)` — Plugin registration. See Plugin API below.
 
 ## Plugin API
 

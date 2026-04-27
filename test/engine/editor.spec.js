@@ -16,11 +16,11 @@ describe('Editor', () => {
       expect(ctx.editor).to.be.an.instanceOf(Yazman);
     });
 
-    it('should throw on invalid container', () => {
-      expect(() => new Yazman('not-an-element')).to.throw('Yazman: "container" parameter must be a valid DOM element.');
+    it('should throw when target selector matches no element', () => {
+      expect(() => new Yazman('#non-existent-id-xyz')).to.throw('Yazman: `target` must be a CSS selector string or a DOM element.');
     });
 
-    it('should throw on null container', () => {
+    it('should throw on null target', () => {
       expect(() => new Yazman(null)).to.throw();
     });
 
@@ -59,10 +59,10 @@ describe('Editor', () => {
       expect(ctx.editor.root.classList.contains('blank')).to.be.true;
     });
 
-    it('should initialize with exampleContent when third param is true', () => {
+    it('should initialize with exampleContent when config.exampleContent is true', () => {
       const container = document.createElement('div');
       document.body.appendChild(container);
-      const editor = new Yazman(container, {}, true);
+      const editor = new Yazman(container, { exampleContent: true });
       expect(editor.paper.lines.length).to.be.greaterThan(1);
       expect(editor.root.textContent.length).to.be.greaterThan(0);
       editor.destroy();

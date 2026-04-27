@@ -21,7 +21,7 @@ const formatSets = [];
 class Editor {
   /**
    * Create a new editor instance.
-   * @param {Element} container - DOM element to attach the editor to.
+   * @param {string|HTMLElement} target - DOM element or CSS selector.
    * @param {object} [config={}] - Editor configuration options.
    * @param {string} [config.languageCode] - Language code ('auto' detects from <html lang>, falls back to 'en').
    * @param {string} [config.placeholder] - Placeholder text when empty.
@@ -30,18 +30,20 @@ class Editor {
    * @param {object} [config.autosave] - Auto-save configuration.
    * @param {Function} [config.ImageUploader] - Custom image upload handler class.
    * @param {Function} [config.onError] - Error callback: (error, context) => {}.
-   * @param {boolean} [exampleContent=false] - Whether to populate with example content.
+   * @param {boolean} [config.exampleContent=false] - Populate with example content.
    */
-  constructor (container, config = {}, exampleContent = false) {
+  constructor (target, config = {}) {
     if (!globalThis.__yazman) globalThis.__yazman = {};
 
+    const container = typeof target === 'string' ? document.querySelector(target) : target;
+
     if (!(container instanceof globalThis.Element)) {
-      throw new Error('Yazman: "container" parameter must be a valid DOM element.');
+      throw new Error('Yazman: `target` must be a CSS selector string or a DOM element.');
     }
 
     if (container.__yazman) return container.__yazman;
 
-    if (exampleContent) {
+    if (config.exampleContent) {
       container.innerHTML = '<p>123456789</p><pre>kod satırı örneği\n\n112345678\n212345678\n312345678\n412345678\n</pre><p>Birinci satır <a href="https://example.com">örnek</a></p><p>İkinci satır <strong>kalın <em></em><em>kalın italik</em></strong> Örnek</p><p>Üçünci satır örnek</p><figure><img src="example.jpg" /><figcaption data-yazman-placeholder="Yazı Gir"><br></figcaption></figure><p>Beşinci satır örnek</p><p>Altıncı satır örnek</p><ol><li>Yedinci satır liste örnek</li><li>Sekizinci satır <strong>kalın <em></em><em>kalın italik</em></strong> örnek</li></ol><p>Dokuzuncu satır örnek</p><p>Onuncu satır örnek</p><p>Onbirinci satır örnek</p><p>Onikinci satır örnek</p>';
     }
 
@@ -1294,6 +1296,21 @@ class Editor {
     }
 
     return parent.contains(descendant);
+  }
+
+  /**
+   * Auto-init all `[data-yazman]` elements on the page with default config.
+   *
+   * NOTE: Yazman has no data-attr config mechanism (unlike Tepsi/Kaysa/Minyatur).
+   * Per-element customization via `data-yazman-*` attributes is NOT supported —
+   * autoInit creates instances with default config only. For per-element config,
+   * use the JS form `new Yazman(el, { ... })` instead.
+   *
+   * @param {string} [selector='[data-yazman]']
+   * @returns {Editor[]} Created instances
+   */
+  static autoInit (selector = '[data-yazman]') {
+    return [...document.querySelectorAll(selector)].map(el => new Editor(el));
   }
 }
 

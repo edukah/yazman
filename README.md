@@ -42,7 +42,7 @@ import Yazman from 'yazman';
 <link rel="stylesheet" href="https://unpkg.com/yazman/dist/yazman.min.css">
 <script type="module">
   import Yazman from 'https://unpkg.com/yazman/dist/yazman.esm.js';
-  const editor = new Yazman(document.getElementById('editor'));
+  const editor = new Yazman('#editor');
 </script>
 ```
 
@@ -52,7 +52,7 @@ import Yazman from 'yazman';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yazman/dist/yazman.min.css">
 <script type="module">
   import Yazman from 'https://cdn.jsdelivr.net/npm/yazman/dist/yazman.esm.js';
-  const editor = new Yazman(document.getElementById('editor'));
+  const editor = new Yazman('#editor');
 </script>
 ```
 
@@ -62,7 +62,7 @@ import Yazman from 'yazman';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edukah/yazman/dist/yazman.min.css">
 <script type="module">
   import Yazman from 'https://cdn.jsdelivr.net/gh/edukah/yazman/dist/yazman.esm.js';
-  const editor = new Yazman(document.getElementById('editor'));
+  const editor = new Yazman('#editor');
 </script>
 ```
 
@@ -106,8 +106,16 @@ import Yazman from 'yazman';
 ## Configuration
 
 ```javascript
-const editor = new Yazman(container, options);
+const editor = new Yazman(target, config);
 ```
+
+`target` can be a CSS selector string or an `HTMLElement`. `config` is an optional plain object.
+
+### Static Methods
+
+| Method                          | Description                                                                |
+|---------------------------------|----------------------------------------------------------------------------|
+| `Yazman.autoInit(selector?)`    | Initializes all matching elements (default selector: `[data-yazman]`) with default config. Yazman has no `data-yazman-*` config attribute mechanism — for per-element customization use the JS form `new Yazman(el, { ... })`. |
 
 ### Options
 
@@ -147,7 +155,7 @@ If `onError` is not provided, errors are logged to `console.error` by default. I
 **Unrecoverable errors** (invalid constructor arguments) throw immediately:
 
 ```javascript
-// Throws: 'Yazman: "container" parameter must be a valid DOM element.'
+// Throws: 'Yazman: `target` must be a CSS selector string or a DOM element.'
 new Yazman(null);
 ```
 
