@@ -572,6 +572,17 @@ Destroy the editor instance. Disconnects the MutationObserver, removes all event
 editor.destroy();
 ```
 
+#### `editor.handleError(error, context?)`
+
+Route an error through the consumer's `onError` config callback. Falls back to `console.error` if no callback is registered. Used internally by the editor for recoverable errors (plugin init, observer mutations, public API methods); plugins may also call it.
+
+```javascript
+editor.handleError(new Error('something went wrong'), {
+  module: 'plugin',
+  operation: 'sync'
+});
+```
+
 ### UI
 
 #### `editor.status(content, expire?)`
