@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Yazman is a modular WYSIWYG rich text editor built with vanilla JavaScript. It produces a `contenteditable` div with toolbar, undo/redo, clipboard handling, and autosave. It's consumed by Dukkan (e-commerce platform), Bikonuvar, and Burtest as a UMD library (`window.Yazman`).
+Yazman is a modular WYSIWYG rich text editor built with vanilla JavaScript. It produces a `contenteditable` div with toolbar, undo/redo, clipboard handling, and autosave. It ships as **ESM** (`dist/yazman.esm.js`) and is consumed by Dukkan (e-commerce platform), Bikonuvar, and Burtest. When loaded as a module the default export is the `Editor` class; the module also assigns it to `globalThis.Yazman` for non-bundler use.
 
 ## Build & Development
 
