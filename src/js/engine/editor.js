@@ -35,10 +35,14 @@ class Editor {
   constructor (target, config = {}) {
     if (!globalThis.__yazman) globalThis.__yazman = {};
 
+    if (target == null) {
+      throw new Error('Yazman: `target` parameter is required');
+    }
+
     const container = typeof target === 'string' ? document.querySelector(target) : target;
 
     if (!(container instanceof globalThis.Element)) {
-      throw new Error('Yazman: `target` must be a CSS selector string or a DOM element.');
+      throw new Error(`Yazman: Element "${target}" not found or invalid.`);
     }
 
     if (container.__yazman) return container.__yazman;

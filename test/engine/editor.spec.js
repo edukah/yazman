@@ -17,11 +17,15 @@ describe('Editor', () => {
     });
 
     it('should throw when target selector matches no element', () => {
-      expect(() => new Yazman('#non-existent-id-xyz')).to.throw('Yazman: `target` must be a CSS selector string or a DOM element.');
+      expect(() => new Yazman('#non-existent-id-xyz')).to.throw('Yazman: Element "#non-existent-id-xyz" not found or invalid.');
     });
 
     it('should throw on null target', () => {
-      expect(() => new Yazman(null)).to.throw();
+      expect(() => new Yazman(null)).to.throw('Yazman: `target` parameter is required');
+    });
+
+    it('should throw when target is missing entirely', () => {
+      expect(() => new Yazman()).to.throw('Yazman: `target` parameter is required');
     });
 
     it('should add yazman-container class to container', () => {
