@@ -123,9 +123,23 @@ editor.focus();                        // Focus the editor
 
 ## Static API
 
-- `Yazman.autoInit(selector?)` — Queries `[data-yazman]` (or custom selector) and instantiates `new Editor(el)` for each. Returns the array of Editor instances. **NOTE:** unlike Tepsi/Kaysa/Minyatur, Yazman has no `data-yazman-*` config attribute mechanism. autoInit creates instances with default config only — per-element config requires the JS form `new Yazman(el, { ... })`.
+- `Yazman.autoInit(selector?)` — Queries `[data-yazman]` (or custom selector) and instantiates `new Editor(el)` for each. Returns the array of Editor instances. Editor-level config (`placeholder`, `languageCode`, `exampleContent`) is read from `data-yazman-*` attributes via the constructor's merge cascade. Function/class config (`onError`, `ImageUploader`) and complex config (`toolbar`, `history`, `autosave`) can't be HTML-encoded — use the JS form for those.
 - `Yazman.register(key, Class)` — Plugin/format registration into the singleton `Registry` Map. Keys follow `format/name` or `module/name` convention.
 - `Yazman.plugin(name, fn)` — Plugin registration. See Plugin API below.
+
+## Config Cascade
+
+Two-layer merge:
+
+**Editor-level** (`Editor.DEFAULTS` keys): `placeholder`, `languageCode`, `onError`, `ImageUploader`, `exampleContent`. Resolved as:
+
+```
+Editor.DEFAULTS  →  user config  →  data-yazman-* attributes  →  this.config
+```
+
+`data-yazman-*` values are coerced via `Editor.#coerceDataValue` (Tepsi/Kaysa/Minyatur parity): `'true'`/`'false'` → boolean, `'null'` → null, numeric → Number, JSON `[`/`{` → parsed, else string.
+
+**Module-level** slots (`toolbar`, `history`, `autosave`): NOT in `Editor.DEFAULTS`. Each module manages its own static defaults and is constructed with `new Module(this, this.config.{slot})`. If the slot is undefined, the module falls back to its own static defaults (`Toolbar.buttons`, `History.counterTiming = 2000`, `Autosave.enable = false` etc.). User overrides flow through Editor as a slice without Editor needing to know module internals.
 
 ## Plugin API
 

@@ -111,11 +111,56 @@ const editor = new Yazman(target, config);
 
 `target` can be a CSS selector string or an `HTMLElement`. `config` is an optional plain object.
 
+### HTML attribute config
+
+Editor-level options (`placeholder`, `languageCode`, `exampleContent`) can be
+configured directly via `data-yazman-*` attributes. Useful with `autoInit()`:
+
+```html
+<div data-yazman
+     data-yazman-placeholder="Start typing..."
+     data-yazman-language-code="tr">
+</div>
+
+<script type="module">
+  import Yazman from 'yazman';
+  Yazman.autoInit();
+</script>
+```
+
+Function/class options (`onError`, `ImageUploader`) and complex options
+(`toolbar`, `history`, `autosave`) cannot be expressed as data attributes —
+use the JS form for those:
+
+```js
+new Yazman('#editor', {
+  toolbar: [['bold', 'italic']],
+  autosave: { enable: true, adaptor: saveFn },
+  ImageUploader: CustomUploaderClass,
+  onError: (err, ctx) => { /* ... */ }
+});
+```
+
+### Type coercion
+
+`data-yazman-*` attribute values are coerced into native types before merging:
+
+| Attribute value                | Becomes              |
+|--------------------------------|----------------------|
+| `"true"` / `"false"`           | `boolean`            |
+| `"null"`                       | `null`               |
+| `"15"` / `"0.5"`               | `number`             |
+| `'["a","b"]'` / `'{"k":1}'`    | parsed array/object  |
+| anything else                  | `string`             |
+
+So `data-yazman-example-content="true"` correctly becomes `true`, not the
+truthy string `"true"`.
+
 ### Static Methods
 
 | Method                          | Description                                                                |
 |---------------------------------|----------------------------------------------------------------------------|
-| `Yazman.autoInit(selector?)`    | Initializes all matching elements (default selector: `[data-yazman]`) with default config. Yazman has no `data-yazman-*` config attribute mechanism — for per-element customization use the JS form `new Yazman(el, { ... })`. |
+| `Yazman.autoInit(selector?)`    | Initializes all matching elements (default selector: `[data-yazman]`). Per-element editor-level config is read from `data-yazman-*` attributes. |
 
 ### Options
 

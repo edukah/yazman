@@ -19,6 +19,14 @@ const formatSets = [];
  * @class
  */
 class Editor {
+  static DEFAULTS = {
+    languageCode: 'auto',
+    placeholder: '',
+    onError: null,
+    ImageUploader: null,
+    exampleContent: false
+  };
+
   /**
    * Create a new editor instance.
    * @param {string|HTMLElement} target - DOM element or CSS selector.
@@ -47,14 +55,23 @@ class Editor {
 
     if (container.__yazman) return container.__yazman;
 
-    if (config.exampleContent) {
+    // Merge order (later wins): DEFAULTS → constructor config → data-yazman-* attributes.
+    // Tepsi/Kaysa/Minyatur ile aynı pattern. Module-level slots (toolbar/history/autosave)
+    // DEFAULTS'a dahil değil — modüller kendi static defaults'unu yönetiyor.
+    this.config = {
+      ...Editor.DEFAULTS,
+      ...config,
+      ...Editor.#parseDataAttributes(container)
+    };
+
+    if (this.config.exampleContent) {
       container.innerHTML = '<p>123456789</p><pre>kod satırı örneği\n\n112345678\n212345678\n312345678\n412345678\n</pre><p>Birinci satır <a href="https://example.com">örnek</a></p><p>İkinci satır <strong>kalın <em></em><em>kalın italik</em></strong> Örnek</p><p>Üçünci satır örnek</p><figure><img src="example.jpg" /><figcaption data-yazman-placeholder="Yazı Gir"><br></figcaption></figure><p>Beşinci satır örnek</p><p>Altıncı satır örnek</p><ol><li>Yedinci satır liste örnek</li><li>Sekizinci satır <strong>kalın <em></em><em>kalın italik</em></strong> örnek</li></ol><p>Dokuzuncu satır örnek</p><p>Onuncu satır örnek</p><p>Onbirinci satır örnek</p><p>Onikinci satır örnek</p>';
     }
 
     let editorVirginContent = container.innerHTML;
 
-    if (config.languageCode) {
-      Language.init(config.languageCode);
+    if (this.config.languageCode) {
+      Language.init(this.config.languageCode);
     }
 
     this.language = Language;
@@ -64,14 +81,14 @@ class Editor {
     this.container.innerHTML = '';
     this.container.__yazman = this;
     this.container.wysiwyg = this;
-    this.onError = typeof config.onError === 'function' ? config.onError : null;
+    this.onError = typeof this.config.onError === 'function' ? this.config.onError : null;
     this._events = new Map();
 
     this.root = document.createElement('div');
     this.root.className = 'yazman';
     this.root.setAttribute('contenteditable', 'true');
-    if (config.placeholder && typeof config.placeholder === 'string') {
-      this.root.setAttribute('data-yazman-placeholder', config.placeholder);
+    if (this.config.placeholder && typeof this.config.placeholder === 'string') {
+      this.root.setAttribute('data-yazman-placeholder', this.config.placeholder);
     }
 
     this.container.appendChild(this.root);
@@ -124,20 +141,20 @@ class Editor {
       });
     });
 
-    this.toolbar = new Toolbar(this, config.toolbar);
+    this.toolbar = new Toolbar(this, this.config.toolbar);
     this.variables = new Map();
     this.selection = new Selection(this);
     this.paper = new Paper(this);
     this.dialog = new Dialog(this);
     this.observer = new Observer(this);
     this.clipboard = new Clipboard(this);
-    this.history = new History(this, config.history);
-    this.autosave = new Autosave(this, config.autosave);
+    this.history = new History(this, this.config.history);
+    this.autosave = new Autosave(this, this.config.autosave);
 
     this.root.innerHTML = editorVirginContent;
 
-    if (config.ImageUploader) {
-      this.ImageUploader = config.ImageUploader;
+    if (this.config.ImageUploader) {
+      this.ImageUploader = this.config.ImageUploader;
     }
 
     this.observer.complete();
@@ -1303,18 +1320,54 @@ class Editor {
   }
 
   /**
-   * Auto-init all `[data-yazman]` elements on the page with default config.
+   * Auto-init all `[data-yazman]` elements on the page.
+   * Per-element editor-level config (`placeholder`, `languageCode`, `exampleContent`)
+   * is read from `data-yazman-*` attributes via the constructor's merge cascade.
    *
-   * NOTE: Yazman has no data-attr config mechanism (unlike Tepsi/Kaysa/Minyatur).
-   * Per-element customization via `data-yazman-*` attributes is NOT supported —
-   * autoInit creates instances with default config only. For per-element config,
-   * use the JS form `new Yazman(el, { ... })` instead.
+   * Function/class config (`onError`, `ImageUploader`, `autosave.adaptor`) and
+   * complex config (`toolbar`, `history`, `autosave`) cannot be expressed as
+   * data attributes — for those, use the JS form `new Yazman(el, { ... })`.
    *
    * @param {string} [selector='[data-yazman]']
    * @returns {Editor[]} Created instances
    */
   static autoInit (selector = '[data-yazman]') {
     return [...document.querySelectorAll(selector)].map(el => new Editor(el));
+  }
+
+  /**
+   * Read `data-yazman-*` attributes off an element and return as a config object.
+   * Strips `yazman` prefix, lowercases first char (Tepsi/Kaysa/Minyatur pattern).
+   * Coerces value strings via {@link Editor.#coerceDataValue}.
+   */
+  static #parseDataAttributes (element) {
+    const result = {};
+    for (const [key, raw] of Object.entries(element.dataset)) {
+      if (!key.startsWith('yazman')) continue;
+      const suffix = key.slice(6);  // 'yazman'.length
+      if (!suffix) continue;        // bare `data-yazman` (no config key, used as autoInit marker)
+      const configKey = suffix.charAt(0).toLowerCase() + suffix.slice(1);
+      result[configKey] = Editor.#coerceDataValue(raw);
+    }
+
+    return result;
+  }
+
+  static #coerceDataValue (val) {
+    if (val === 'true')  return true;
+    if (val === 'false') return false;
+    if (val === 'null')  return null;
+
+    const trimmed = val.trim();
+    if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+      try { return JSON.parse(trimmed); } catch { /* fall through to string */ }
+    }
+
+    if (val !== '' && !isNaN(val) && !isNaN(parseFloat(val))) {
+      return Number(val);
+    }
+
+    return val;
   }
 }
 
