@@ -34,7 +34,8 @@
     "build": "webpack --config webpack.prod.js",
     "release": "npm run build && mkdir -p docs/assets && cp --remove-destination -r dist/. docs/assets",
     "test": "web-test-runner",
-    "test:watch": "web-test-runner --watch"
+    "test:watch": "web-test-runner --watch",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "wysiwyg",
