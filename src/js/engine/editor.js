@@ -41,7 +41,7 @@ class Editor {
 
     const container = typeof target === 'string' ? document.querySelector(target) : target;
 
-    if (!(container instanceof globalThis.Element)) {
+    if (!(container instanceof globalThis.HTMLElement)) {
       throw new Error(`Yazman: Element "${target}" not found or invalid.`);
     }
 
