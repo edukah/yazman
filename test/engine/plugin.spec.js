@@ -24,7 +24,7 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container);
+    const editor = new Yazman({ target: container });
 
     expect(receivedEditor).to.equal(editor);
 
@@ -39,7 +39,7 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container);
+    const editor = new Yazman({ target: container });
 
     editor.destroy();
     container.remove();
@@ -52,9 +52,10 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container, {
-      onError: () => { errorCaught = true; }
-    });
+    const editor = new Yazman({
+            target: container,
+            onError: () => { errorCaught = true; }
+        });
 
     expect(errorCaught).to.be.true;
     expect(editor).to.be.an.instanceOf(Yazman);
@@ -68,9 +69,10 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container, {
-      onError: (error, context) => { receivedContext = context; }
-    });
+    const editor = new Yazman({
+            target: container,
+            onError: (error, context) => { receivedContext = context; }
+        });
 
     expect(receivedContext).to.have.property('module', 'plugin');
     expect(receivedContext).to.have.property('operation', 'init');
@@ -86,7 +88,7 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container);
+    const editor = new Yazman({ target: container });
 
     expect(order).to.deep.equal(['a', 'b']);
 
@@ -98,7 +100,7 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container);
+    const editor = new Yazman({ target: container });
 
     expect(() => {
       editor.destroy();
@@ -111,7 +113,7 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container);
+    const editor = new Yazman({ target: container });
 
     expect(() => {
       editor.destroy();
@@ -130,7 +132,10 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container, { onError: () => {} });
+    const editor = new Yazman({
+            target: container,
+            onError: () => {}
+        });
 
     editor.destroy();
     container.remove();
@@ -143,7 +148,7 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container);
+    const editor = new Yazman({ target: container });
 
     expect(editor._pluginInstances).to.be.an('array');
     const found = editor._pluginInstances.find(p => p.name === 'inst-plugin');
@@ -158,7 +163,7 @@ describe('Plugin API', () => {
 
     const container = document.createElement('div');
     document.body.appendChild(container);
-    const editor = new Yazman(container);
+    const editor = new Yazman({ target: container });
 
     editor.destroy();
     container.remove();

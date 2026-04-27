@@ -17,15 +17,15 @@ describe('Editor', () => {
     });
 
     it('should throw when target selector matches no element', () => {
-      expect(() => new Yazman('#non-existent-id-xyz')).to.throw('Yazman: Element "#non-existent-id-xyz" not found or invalid.');
+      expect(() => new Yazman({ target: '#non-existent-id-xyz' })).to.throw('Yazman: Element "#non-existent-id-xyz" not found or invalid.');
     });
 
     it('should throw on null target', () => {
-      expect(() => new Yazman(null)).to.throw('Yazman: `target` parameter is required');
+      expect(() => new Yazman({ target: null })).to.throw('Yazman: `target` is required');
     });
 
     it('should throw when target is missing entirely', () => {
-      expect(() => new Yazman()).to.throw('Yazman: `target` parameter is required');
+      expect(() => new Yazman()).to.throw('Yazman: `target` is required');
     });
 
     it('should add yazman-container class to container', () => {
@@ -66,7 +66,10 @@ describe('Editor', () => {
     it('should initialize with exampleContent when config.exampleContent is true', () => {
       const container = document.createElement('div');
       document.body.appendChild(container);
-      const editor = new Yazman(container, { exampleContent: true });
+      const editor = new Yazman({
+            target: container,
+            exampleContent: true
+        });
       expect(editor.paper.lines.length).to.be.greaterThan(1);
       expect(editor.root.textContent.length).to.be.greaterThan(0);
       editor.destroy();

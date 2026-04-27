@@ -40,17 +40,17 @@ class Editor {
    * @param {Function} [config.onError] - Error callback: (error, context) => {}.
    * @param {boolean} [config.exampleContent=false] - Populate with example content.
    */
-  constructor (target, options = {}) {
+  constructor (options = {}) {
     if (!globalThis.__yazman) globalThis.__yazman = {};
 
-    if (target == null) {
-      throw new Error('Yazman: `target` parameter is required');
+    if (options.target == null) {
+      throw new Error('Yazman: `target` is required');
     }
 
-    const container = typeof target === 'string' ? document.querySelector(target) : target;
+    const container = typeof options.target === 'string' ? document.querySelector(options.target) : options.target;
 
     if (!(container instanceof globalThis.HTMLElement)) {
-      throw new Error(`Yazman: Element "${target}" not found or invalid.`);
+      throw new Error(`Yazman: Element "${options.target}" not found or invalid.`);
     }
 
     if (container.__yazman) return container.__yazman;
@@ -1332,7 +1332,7 @@ class Editor {
    * @returns {Editor[]} Created instances
    */
   static autoInit (selector = '[data-yazman]') {
-    return [...document.querySelectorAll(selector)].map(el => new Editor(el));
+    return [...document.querySelectorAll(selector)].map(el => new Editor({ target: el }));
   }
 
   /**

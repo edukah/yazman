@@ -42,7 +42,7 @@ import Yazman from 'yazman';
 <link rel="stylesheet" href="https://unpkg.com/yazman/dist/yazman.min.css">
 <script type="module">
   import Yazman from 'https://unpkg.com/yazman/dist/yazman.esm.js';
-  const editor = new Yazman('#editor');
+  const editor = new Yazman({ target: '#editor' });
 </script>
 ```
 
@@ -52,7 +52,7 @@ import Yazman from 'yazman';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yazman/dist/yazman.min.css">
 <script type="module">
   import Yazman from 'https://cdn.jsdelivr.net/npm/yazman/dist/yazman.esm.js';
-  const editor = new Yazman('#editor');
+  const editor = new Yazman({ target: '#editor' });
 </script>
 ```
 
@@ -62,7 +62,7 @@ import Yazman from 'yazman';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edukah/yazman/dist/yazman.min.css">
 <script type="module">
   import Yazman from 'https://cdn.jsdelivr.net/gh/edukah/yazman/dist/yazman.esm.js';
-  const editor = new Yazman('#editor');
+  const editor = new Yazman({ target: '#editor' });
 </script>
 ```
 
@@ -97,7 +97,8 @@ import Yazman from 'yazman';
 <div id="editor"></div>
 
 <script>
-  const editor = new Yazman(document.getElementById('editor'), {
+  const editor = new Yazman({
+    target: document.getElementById('editor'),
     placeholder: 'Start typing...'
   });
 </script>
@@ -106,10 +107,10 @@ import Yazman from 'yazman';
 ## Configuration
 
 ```javascript
-const editor = new Yazman(target, options);
+const editor = new Yazman({ target, ...options });
 ```
 
-`target` can be a CSS selector string or an `HTMLElement`. `options` is an optional plain object.
+Single options object. `options.target` is a CSS selector string or an `HTMLElement` (REQUIRED).
 
 ### HTML attribute config
 
@@ -133,7 +134,8 @@ Function/class options (`onError`, `ImageUploader`) and complex options
 use the JS form for those:
 
 ```js
-new Yazman('#editor', {
+new Yazman({
+  target: '#editor',
   toolbar: [['bold', 'italic']],
   autosave: { enable: true, adaptor: saveFn },
   ImageUploader: CustomUploaderClass,
@@ -179,7 +181,8 @@ truthy string `"true"`.
 Yazman provides a centralized error handling mechanism via the `onError` callback. All recoverable errors in public API methods (`format`, `insertNode`, `deleteContent`, etc.) and the internal MutationObserver are routed through this callback.
 
 ```javascript
-const editor = new Yazman(document.getElementById('editor'), {
+const editor = new Yazman({
+  target: document.getElementById('editor'),
   placeholder: 'Start typing...',
   onError: (error, context) => {
     // context: { module, operation, ... }
@@ -201,7 +204,7 @@ If `onError` is not provided, errors are logged to `console.error` by default. I
 
 ```javascript
 // Throws: 'Yazman: `target` must be a CSS selector string or a DOM element.'
-new Yazman(null);
+new Yazman({ target: null });
 ```
 
 ### Toolbar

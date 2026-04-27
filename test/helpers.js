@@ -6,7 +6,7 @@ export { expect, Yazman };
 export function createEditor (options = {}) {
   const container = document.createElement('div');
   document.body.appendChild(container);
-  const editor = new Yazman(container, options);
+  const editor = new Yazman({ target: container, ...options });
 
   return { editor, container };
 }

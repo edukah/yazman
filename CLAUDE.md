@@ -85,10 +85,11 @@ Formats are classified into `CONTAINER_LEVEL_ELEMENT`, `BLOCK_LEVEL_ELEMENT`, `I
 
 ## Editor API
 
-Constructor signature: `new Yazman(target, options = {})`. `target` is a CSS selector string or `HTMLElement`. Aligned with Kaysa/Minyatur/Tepsi/Swiper/Splide industry pattern (positional `(target, options)`).
+Constructor signature: `new Yazman(options = {})`. Single options object — `options.target` is a CSS selector string or `HTMLElement` (REQUIRED). Aligned with Tepsi/Kaysa/Minyatur/Sadrazam pattern (CodeMirror 6 / Backbone style).
 
 ```javascript
-const editor = new Yazman('#editor', {
+const editor = new Yazman({
+  target: '#editor',
   placeholder: 'Type here...',
   toolbar: { /* button config */ },
   history: { counterTiming: 2000, saveCoefficient: 6 },

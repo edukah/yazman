@@ -87,7 +87,8 @@
   </nav>
   <script>
     // Full editor with sample content
-    const fullEditor = new Yazman(document.getElementById('editor-full'), {
+    const fullEditor = new Yazman({
+      target: document.getElementById('editor-full'),
       placeholder: 'Start typing...'
     });
 
@@ -98,19 +99,20 @@
       '<h3>Features</h3>' +
       '<ul><li>Undo / Redo with Ctrl+Z / Ctrl+Shift+Z</li><li>Clipboard paste handling</li><li>Auto-save with page unload prevention</li></ul>' +
       '<blockquote>Zero dependencies. Pure vanilla JavaScript.</blockquote>' +
-      '<pre>const editor = new Yazman(element, {\n  placeholder: "Start typing..."\n});</pre>' +
+      '<pre>const editor = new Yazman({\n  target: element,\n  placeholder: "Start typing..."\n});</pre>' +
       '<p>Try editing this content or applying formats from the toolbar above.</p>';
 
     fullEditor.update();
 
     // Minimal editor with limited toolbar
-    new Yazman(document.getElementById('editor-minimal'), {
+    new Yazman({
+      target: document.getElementById('editor-minimal'),
       placeholder: 'Type something...',
       toolbar: [
         ['bold', 'italic'],
         ['hyperlink']
       ]
-    });
+        });
   </script>
 </body>
 
