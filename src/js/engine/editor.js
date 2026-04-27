@@ -40,7 +40,7 @@ class Editor {
    * @param {Function} [config.onError] - Error callback: (error, context) => {}.
    * @param {boolean} [config.exampleContent=false] - Populate with example content.
    */
-  constructor (target, config = {}) {
+  constructor (target, options = {}) {
     if (!globalThis.__yazman) globalThis.__yazman = {};
 
     if (target == null) {
@@ -55,23 +55,23 @@ class Editor {
 
     if (container.__yazman) return container.__yazman;
 
-    // Merge order (later wins): DEFAULTS → constructor config → data-yazman-* attributes.
+    // Merge order (later wins): DEFAULTS → constructor options → data-yazman-* attributes.
     // Tepsi/Kaysa/Minyatur ile aynı pattern. Module-level slots (toolbar/history/autosave)
     // DEFAULTS'a dahil değil — modüller kendi static defaults'unu yönetiyor.
-    this.config = {
+    this.options = {
       ...Editor.DEFAULTS,
-      ...config,
+      ...options,
       ...Editor.#parseDataAttributes(container)
     };
 
-    if (this.config.exampleContent) {
+    if (this.options.exampleContent) {
       container.innerHTML = '<p>123456789</p><pre>kod satırı örneği\n\n112345678\n212345678\n312345678\n412345678\n</pre><p>Birinci satır <a href="https://example.com">örnek</a></p><p>İkinci satır <strong>kalın <em></em><em>kalın italik</em></strong> Örnek</p><p>Üçünci satır örnek</p><figure><img src="example.jpg" /><figcaption data-yazman-placeholder="Yazı Gir"><br></figcaption></figure><p>Beşinci satır örnek</p><p>Altıncı satır örnek</p><ol><li>Yedinci satır liste örnek</li><li>Sekizinci satır <strong>kalın <em></em><em>kalın italik</em></strong> örnek</li></ol><p>Dokuzuncu satır örnek</p><p>Onuncu satır örnek</p><p>Onbirinci satır örnek</p><p>Onikinci satır örnek</p>';
     }
 
     let editorVirginContent = container.innerHTML;
 
-    if (this.config.languageCode) {
-      Language.init(this.config.languageCode);
+    if (this.options.languageCode) {
+      Language.init(this.options.languageCode);
     }
 
     this.language = Language;
@@ -81,14 +81,14 @@ class Editor {
     this.container.innerHTML = '';
     this.container.__yazman = this;
     this.container.wysiwyg = this;
-    this.onError = typeof this.config.onError === 'function' ? this.config.onError : null;
+    this.onError = typeof this.options.onError === 'function' ? this.options.onError : null;
     this._events = new Map();
 
     this.root = document.createElement('div');
     this.root.className = 'yazman';
     this.root.setAttribute('contenteditable', 'true');
-    if (this.config.placeholder && typeof this.config.placeholder === 'string') {
-      this.root.setAttribute('data-yazman-placeholder', this.config.placeholder);
+    if (this.options.placeholder && typeof this.options.placeholder === 'string') {
+      this.root.setAttribute('data-yazman-placeholder', this.options.placeholder);
     }
 
     this.container.appendChild(this.root);
@@ -141,20 +141,20 @@ class Editor {
       });
     });
 
-    this.toolbar = new Toolbar(this, this.config.toolbar);
+    this.toolbar = new Toolbar(this, this.options.toolbar);
     this.variables = new Map();
     this.selection = new Selection(this);
     this.paper = new Paper(this);
     this.dialog = new Dialog(this);
     this.observer = new Observer(this);
     this.clipboard = new Clipboard(this);
-    this.history = new History(this, this.config.history);
-    this.autosave = new Autosave(this, this.config.autosave);
+    this.history = new History(this, this.options.history);
+    this.autosave = new Autosave(this, this.options.autosave);
 
     this.root.innerHTML = editorVirginContent;
 
-    if (this.config.ImageUploader) {
-      this.ImageUploader = this.config.ImageUploader;
+    if (this.options.ImageUploader) {
+      this.ImageUploader = this.options.ImageUploader;
     }
 
     this.observer.complete();

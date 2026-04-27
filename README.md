@@ -106,10 +106,10 @@ import Yazman from 'yazman';
 ## Configuration
 
 ```javascript
-const editor = new Yazman(target, config);
+const editor = new Yazman(target, options);
 ```
 
-`target` can be a CSS selector string or an `HTMLElement`. `config` is an optional plain object.
+`target` can be a CSS selector string or an `HTMLElement`. `options` is an optional plain object.
 
 ### HTML attribute config
 

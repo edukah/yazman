@@ -85,7 +85,7 @@ Formats are classified into `CONTAINER_LEVEL_ELEMENT`, `BLOCK_LEVEL_ELEMENT`, `I
 
 ## Editor API
 
-Constructor signature: `new Yazman(target, config = {})`. `target` is a CSS selector string or `HTMLElement`. Aligned with Kaysa/Minyatur/Tepsi/Swiper/Splide industry pattern (positional `(target, options)`).
+Constructor signature: `new Yazman(target, options = {})`. `target` is a CSS selector string or `HTMLElement`. Aligned with Kaysa/Minyatur/Tepsi/Swiper/Splide industry pattern (positional `(target, options)`).
 
 ```javascript
 const editor = new Yazman('#editor', {
