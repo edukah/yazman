@@ -10,7 +10,7 @@ class Hyperlink extends Inline {
     }
 
     if (!hyperlink) {
-      throw new Error('Yazman Hyperlink: `hyperlink` (href) parametresi zorunludur.');
+      throw new Error('Yazman Hyperlink: `hyperlink` (href) parameter is required.');
     }
 
     if (Hyperlink.isUnsafeUrl(hyperlink)) {

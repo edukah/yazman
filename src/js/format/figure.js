@@ -73,7 +73,7 @@ class FigureImage extends BlockEmbed {
     }
 
     if (!figureImage) {
-      throw new Error('Yazman FigureImage: `figureImage` (src) parametresi zorunludur.');
+      throw new Error('Yazman FigureImage: `figureImage` (src) parameter is required.');
     }
 
     this.domNode.setAttribute('src', figureImage);

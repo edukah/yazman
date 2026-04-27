@@ -9,7 +9,7 @@ class Image extends InlineEmbed {
     }
 
     if (!image) {
-      throw new Error('Yazman Image: `image` (src) parametresi zorunludur.');
+      throw new Error('Yazman Image: `image` (src) parameter is required.');
     }
 
     this.domNode.setAttribute('src', image);
