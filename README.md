@@ -107,14 +107,14 @@ import Yazman from 'yazman';
 ## Configuration
 
 ```javascript
-const editor = new Yazman({ target, ...options });
+const editor = new Yazman({ target, ...config });
 ```
 
-Single options object. `options.target` is a CSS selector string or an `HTMLElement` (REQUIRED).
+Single config object. `config.target` is a CSS selector string or an `HTMLElement` (REQUIRED).
 
 ### HTML attribute config
 
-Editor-level options (`placeholder`, `languageCode`, `exampleContent`) can be
+Editor-level keys (`placeholder`, `languageCode`, `exampleContent`) can be
 configured directly via `data-yazman-*` attributes. Useful with `autoInit()`:
 
 ```html
@@ -129,7 +129,7 @@ configured directly via `data-yazman-*` attributes. Useful with `autoInit()`:
 </script>
 ```
 
-Function/class options (`onError`, `ImageUploader`) and complex options
+Function/class keys (`onError`, `ImageUploader`) and complex keys
 (`toolbar`, `history`, `autosave`) cannot be expressed as data attributes —
 use the JS form for those:
 

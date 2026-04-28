@@ -85,7 +85,7 @@ Formats are classified into `CONTAINER_LEVEL_ELEMENT`, `BLOCK_LEVEL_ELEMENT`, `I
 
 ## Editor API
 
-Constructor signature: `new Yazman(options = {})`. Single options object — `options.target` is a CSS selector string or `HTMLElement` (REQUIRED). Aligned with Tepsi/Kaysa/Minyatur/Sadrazam pattern (CodeMirror 6 / Backbone style).
+Constructor signature: `new Yazman(config = {})`. Single config object — `config.target` is a CSS selector string or `HTMLElement` (REQUIRED). Aligned with Tepsi/Kaysa/Minyatur/Sadrazam pattern (CodeMirror 6 / Backbone style).
 
 ```javascript
 const editor = new Yazman({
